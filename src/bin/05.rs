@@ -1,4 +1,4 @@
-use aoc2025::{InputKind, read_input};
+use aoc2025::run;
 
 const DAY: &str = "05";
 
@@ -43,11 +43,6 @@ fn part2(input: &str) -> i64 {
         fresh_ranges[0].0, 0,
         "My algorithm assumes that the minimum >0"
     );
-    for r in fresh_ranges.iter() {
-        let (lo, hi) = r;
-        println!("{lo}-{hi}");
-    }
-    println!("=======");
     let trimed = fresh_ranges
         .iter()
         .fold(Vec::new(), |mut vec: Vec<(u64, u64)>, &(low, high)| {
@@ -59,44 +54,21 @@ fn part2(input: &str) -> i64 {
             }
             vec
         });
-    for window in trimed.windows(2) {
-        let (lo_lo, lo_hi) = window[0];
-        let (hi_lo, hi_hi) = window[1];
-        assert!(
-            lo_lo < hi_lo,
-            "Heck - ({lo_lo},{lo_hi}) - ({hi_lo},{hi_hi})"
-        );
-        assert!(
-            lo_hi < hi_hi,
-            "Heck - ({lo_lo},{lo_hi}) - ({hi_lo},{hi_hi})"
-        );
-        assert!(
-            lo_hi < hi_lo,
-            "Heck - ({lo_lo},{lo_hi}) - ({hi_lo},{hi_hi})"
-        );
-    }
     for r in trimed {
         let (lo, hi) = r;
         count += (hi - lo + 1) as i64;
-        // println!("{lo}-{hi}");
     }
     count
 }
 
 fn main() {
-    let kind: InputKind = std::env::args()
-        .nth(1)
-        .unwrap_or_else(|| "input".to_string())
-        .parse()
-        .unwrap();
-    let input = read_input(DAY, kind).unwrap();
-    println!("Part 1: {}", part1(&input));
-    println!("Part 2: {}", part2(&input));
+    run(DAY, part1, part2);
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use aoc2025::{InputKind, read_input};
 
     #[test]
     fn part1_example() {

@@ -36,3 +36,64 @@ pub fn read_input(day: &str, kind: InputKind) -> Result<String, String> {
         .map_err(|err| format!("couldn't read {}: {err}", path.display()))
         .map(|s| s.replace("\r\n", "\n"))
 }
+
+// Exit with:
+// 0 -> success
+// 1 -> runtime failure
+// 2 -> usage error (error to stderr)
+
+fn usage_error(s: &str) -> ! {
+    eprintln!("{}", s);
+    std::process::exit(2)
+}
+
+pub fn run(day: &str, p1: fn(&str) -> i64, p2: fn(&str) -> i64) {
+    let mut args = std::env::args().skip(1);
+
+    let mut is_raw = false;
+    let mut part: Option<u8> = None;
+    let mut input_kind = InputKind::Test;
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--raw" => {
+                is_raw = true;
+            }
+            "--part" => {
+                let Some(value) = args.next() else {
+                    usage_error("expect part number");
+                };
+                part = match value.as_str() {
+                    "1" => Some(1u8),
+                    "2" => Some(2u8),
+                    _ => usage_error("must be 1 or 2"),
+                };
+            }
+            "input" => input_kind = InputKind::Input,
+            "test" => input_kind = InputKind::Test,
+            other => usage_error(&format!("unknown argument `{}`", other)),
+        }
+    }
+    if is_raw && part.is_none() {
+        usage_error("must set part number when --raw")
+    }
+
+    let input = read_input(day, input_kind).unwrap();
+    match part {
+        Some(1) => {
+            if !is_raw {
+                print!("Part 1: ")
+            }
+            println!("{}", p1(&input));
+        }
+        Some(2) => {
+            if !is_raw {
+                print!("Part 2: ")
+            }
+            println!("{}", p2(&input))
+        }
+        _ => {
+            println!("Part 1: {}", p1(&input));
+            println!("Part 2: {}", p2(&input));
+        }
+    }
+}

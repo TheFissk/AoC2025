@@ -1,4 +1,4 @@
-use aoc2025::{InputKind, read_input};
+use aoc2025::run;
 
 const DAY: &str = "{{DAY}}";
 
@@ -13,19 +13,13 @@ fn part2(input: &str) -> i64 {
 }
 
 fn main() {
-    let kind: InputKind = std::env::args()
-        .nth(1)
-        .unwrap_or_else(|| "input".to_string())
-        .parse()
-        .unwrap();
-    let input = read_input(DAY, kind).unwrap();
-    println!("Part 1: {}", part1(&input));
-    println!("Part 2: {}", part2(&input));
+    run(DAY, part1, part2);
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use aoc2025::{InputKind, read_input};
 
     #[test]
     fn part1_example() {

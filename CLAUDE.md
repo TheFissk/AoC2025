@@ -14,6 +14,7 @@ All day numbers are plain integers (`1`, not `01`); the justfile zero-pads them.
 - `just run N`: run day N on the real input; `just run N test` runs it on the example input
 - `just test N`: run day N's `#[test]` functions (equivalent to `cargo test --bin NN`; add a test name to run one test, e.g. `cargo test --bin 03 part2_example`)
 - `just check N`: compare day N's Rust answers with Peter Norvig's reference Python solutions run on your input
+- `just submit N [PART]`: run the part's example test, run day N with `input --part P --raw`, and submit the answer with aocd immediately, with no confirmation prompt. Without PART it submits the first unsolved part. It refuses the placeholder answer `0`.
 
 ## Structure
 
